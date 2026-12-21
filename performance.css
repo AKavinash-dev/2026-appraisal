@@ -1,0 +1,54 @@
+/* Section 04: Performance & Contributions */
+.kp { background: #171717; color: #F5F1E9; padding: 96px 5%; border-top: 1px solid rgba(213,195,165,.3); }
+.kp h2, .kp h3, .kp h4, .kp strong, .kp tfoot td { font-family: "Bodoni Moda", Georgia, serif; font-weight: 400; }
+.kp-label { color: #D5C3A5; letter-spacing: .25em; font-size: .85rem; }
+.kp h2 { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1.1; margin: 14px 0; }
+.kp h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 72px 0 22px; }
+.kp-intro { max-width: 42rem; line-height: 1.6; margin-bottom: 40px; }
+
+.kp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.kp-card { background: #292929; border: 1px solid rgba(213,195,165,.45); padding: 28px 20px; }
+.kp-card strong { display: block; color: #D5C3A5; font-size: clamp(2.6rem, 5vw, 4.8rem); line-height: 1.1; margin-bottom: 8px; }
+.kp-zero { background: #D5C3A5; color: #171717; }
+.kp-zero strong { color: #171717; }
+
+.kp table { width: 100%; border-collapse: collapse; }
+.kp th, .kp td { text-align: left; font-weight: 400; padding: 16px 10px; border-bottom: 1px solid rgba(213,195,165,.3); }
+.kp thead th { color: #D5C3A5; font-size: .85rem; }
+.kp tfoot th { font-size: 1.1rem; }
+.kp tfoot td { color: #D5C3A5; font-size: 2rem; }
+
+.kp-line { list-style: none; border-left: 1px solid #D5C3A5; }
+.kp-month { position: relative; display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 320px); gap: 28px; padding: 32px 0 32px 30px; border-bottom: 1px solid rgba(213,195,165,.25); }
+.kp-month::before { content: ""; position: absolute; left: -5px; top: 39px; width: 9px; height: 9px; background: #D5C3A5; border-radius: 50%; }
+.kp-month > p { color: #D5C3A5; }
+.kp h4 { font-size: 1.4rem; margin-bottom: 10px; }
+.kp-month ul { padding-left: 18px; line-height: 1.7; }
+.kp li::marker { color: #D5C3A5; }
+
+.kp-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #D5C3A5; background: #292929; text-align: center; padding: 16px; font-size: .85rem; line-height: 1.6; overflow-wrap: anywhere; }
+.kp-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #292929; }
+
+.kp-cover { margin-top: 72px; border: 1px solid #D5C3A5; padding: clamp(20px, 4vw, 44px); line-height: 1.6; }
+.kp-cover h3 { margin: 0 0 12px; }
+.kp-cover ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin-top: 22px; }
+.kp-cover li { border: 1px solid rgba(213,195,165,.5); padding: 7px 13px; font-size: .9rem; }
+
+@media (max-width: 1000px) {
+  .kp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kp-month { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .kp-art { width: min(100%, 360px); }
+}
+@media (max-width: 600px) {
+  .kp { padding: 64px 5%; }
+  .kp-cards { gap: 10px; }
+  .kp-card { padding: 18px 12px; }
+  .kp thead { display: none; }
+  .kp table, .kp tbody, .kp tfoot, .kp tr { display: block; }
+  .kp tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid rgba(213,195,165,.4); padding: 14px 0; }
+  .kp tbody th { grid-column: 1 / -1; color: #D5C3A5; }
+  .kp tbody th, .kp tbody td { border: 0; padding: 4px 0; }
+  .kp tbody td::before { content: attr(data-l); display: block; font-size: .75rem; opacity: .7; }
+  .kp tfoot tr { display: flex; justify-content: space-between; align-items: center; }
+  .kp tfoot th, .kp tfoot td { border: 0; }
+}

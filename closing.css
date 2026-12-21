@@ -1,0 +1,36 @@
+/* Section 05: Looking Ahead */
+.nx { background: #171717; color: #F5F1E9; border-top: 1px solid rgba(213,195,165,.3); }
+.nx h2, .nx h3, .nx-num, .nx-lead, .nx-sign { font-family: "Bodoni Moda", Georgia, serif; font-weight: 400; }
+.nx-top { padding: 96px 5% 36px; line-height: 1.6; }
+.nx-label { color: #D5C3A5; letter-spacing: .25em; font-size: .85rem; }
+.nx-top h2 { font-size: clamp(2.4rem, 6vw, 5.5rem); line-height: 1.1; margin: 14px 0; }
+.nx-sub { margin-top: 48px; }
+
+.nx-list { list-style: none; padding: 0 5% 96px; }
+.nx-item { display: grid; grid-template-columns: 70px 44px minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: center; padding: 34px 0; border-top: 1px solid rgba(213,195,165,.35); }
+.nx-num { color: #D5C3A5; font-size: 1.8rem; }
+.nx-item svg { width: 36px; height: 36px; fill: none; stroke: #D5C3A5; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.nx-item h3 { font-size: clamp(1.25rem, 2.2vw, 2rem); line-height: 1.25; }
+.nx-item p { line-height: 1.7; }
+
+.nx-thanks { background: #D5C3A5; color: #171717; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 6%; }
+.nx-thanks h2 { font-size: clamp(3rem, 12vw, 11rem); line-height: 1; }
+.nx-lead { font-size: clamp(1.3rem, 2.5vw, 2rem); margin: 20px 0 40px; }
+.nx blockquote { max-width: 44rem; line-height: 1.8; border-top: 1px solid #171717; padding-top: 32px; }
+.nx blockquote p + p { margin-top: 14px; }
+.nx-sign { font-size: 1.7rem; margin-top: 48px; letter-spacing: .06em; }
+.nx-role { font-size: .8rem; letter-spacing: .18em; margin-top: 8px; line-height: 1.8; }
+
+@media (max-width: 800px) {
+  .nx-item { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
+  .nx-item h3, .nx-item p { grid-column: 1 / -1; }
+  .nx-item svg { justify-self: end; }
+}
+
+/* Gentle reveal on scroll, in browsers that support it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nx-item, .nx-thanks > * { animation: nx-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes nx-rise { from { opacity: .15; translate: 0 24px; } }
+  }
+}

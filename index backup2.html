@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avinash Mahadevan | The 2026 Issue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="contributions.css">
+</head>
+<body>
+  <main>
+    <section class="hero" aria-roledescription="carousel" aria-label="2026 promotional designs">
+      <!-- script.js puts the slides in here -->
+      <div class="slides" id="slides"></div>
+      <div class="shade"></div>
+
+      <header class="cover">
+        <p class="issue">THE 2026 ISSUE</p>
+        <h1><span>AVINASH</span> <span>MAHADEVAN</span></h1>
+        <p class="role">Senior Graphic Designer</p>
+        <p class="review">FOODHUB | ANNUAL PERFORMANCE REVIEW</p>
+        <p class="period">January – December 2026</p>
+      </header>
+
+      <div class="controls">
+        <button type="button" id="prev" aria-label="Previous design">&#8592;</button>
+        <button type="button" id="play" aria-label="Pause slideshow">&#10073;&#10073;</button>
+        <button type="button" id="next" aria-label="Next design">&#8594;</button>
+        <div class="dots" id="dots"></div>
+      </div>
+
+      <p class="sr-only" id="status" aria-live="polite"></p>
+    </section>
+    <!-- SECTION 02 -->
+    <section class="archive" aria-labelledby="archive-title">
+      <p class="kicker">02 / THE PORTFOLIO</p>
+      <h2 id="archive-title">THE CREATIVE ARCHIVE.</h2>
+      <p class="intro">A year of visual storytelling, creative thinking and design execution.</p>
+      <div class="cards">
+        <button type="button" class="card" data-gallery="menu">
+          <span class="thumb">Cover image</span>
+          <h3>MENU BOARDS</h3>
+          <span>Restaurant menus, digital menu boards and food displays.</span>
+        </button>
+        <button type="button" class="card" data-gallery="posters">
+          <span class="thumb"><img src="images/01-smash-burger-20-off.jpg" alt=""></span>
+          <h3>POSTERS</h3>
+          <span>Promotional campaigns, food advertisements and special offers.</span>
+        </button>
+        <button type="button" class="card" data-gallery="videos">
+          <span class="thumb">Cover image</span>
+          <h3>VIDEOS</h3>
+          <span>Promotional videos, motion graphics and animated creatives.</span>
+        </button>
+      </div>
+    </section>
+    <!-- SECTION 03 -->
+    <section class="kc" aria-labelledby="kc-title">
+      <p class="kc-label">03 — KEY CONTRIBUTION</p>
+
+      <article class="kc-featured">
+        <p class="kc-badge">FEATURED INITIATIVE</p>
+        <h2 id="kc-title">DESIGN AUTOMATION &amp; <em>CRM INTEGRATION.</em></h2>
+        <p class="kc-intro">Exploring smarter creative workflows through automation and system integration.</p>
+        <p class="kc-stack">Photoshop <span>+</span> Illustrator <span>+</span> Bob CRM</p>
+        <p class="kc-note">Exploration and prototype concept</p>
+        <div class="kc-body">
+          <ul class="kc-points"><li>Initiated exploration of Photoshop and Illustrator automation.</li><li>Worked on a plugin concept to reduce repetitive manual design activities.</li><li>Explored integration with Bob CRM.</li><li>Developed a prototype concept to retrieve task-related information and assets automatically.</li><li>Explored automatic placement of client logos, restaurant names, website URLs, app URLs, QR codes, task-specific content and Foodhub branding assets.</li><li>Explored Google Sheets and local asset integration.</li><li>Identified opportunities to reduce manual asset collection and improve design execution efficiency.</li></ul>
+          <aside>
+            <h4>IMPACT / POTENTIAL VALUE</h4>
+            <ul><li>Opportunity to reduce repetitive manual design activities.</li><li>Potential to simplify asset collection and placement.</li><li>Scope to improve creative consistency and execution efficiency.</li></ul>
+          </aside>
+        </div>
+        <h4>CONCEPT WORKFLOW</h4>
+        <ol class="kc-flow"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Task Information</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 4 14 4 14 0V5M5 12c0 4 14 4 14 0"/></svg>Bob CRM / Google Sheets</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg>Automation Plugin Concept</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/></svg>Photoshop / Illustrator</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16 9h.01"/></svg>Design Output</li></ol>
+      </article>
+    </section>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="bar">
+      <h2 id="viewer-title"></h2>
+      <button type="button" class="action" id="back" hidden>All items</button>
+      <button type="button" class="action" id="close">Close</button>
+    </div>
+    <div class="grid"></div>
+    <div class="preview" hidden>
+      <div class="stage"></div>
+      <div class="nav">
+        <button type="button" class="action" id="older">Previous</button>
+        <span id="count"></span>
+        <button type="button" class="action" id="newer">Next</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="script.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

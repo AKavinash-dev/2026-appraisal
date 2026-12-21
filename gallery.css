@@ -1,0 +1,74 @@
+/* Section 02: The Creative Archive */
+.archive { background: #171717; color: #F5F1E9; padding: 96px 5%; }
+.archive h2, .archive h3, .viewer h2 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 400; }
+.archive .kicker { color: #D5C3A5; letter-spacing: 0.25em; font-size: 0.85rem; }
+.archive h2 { font-size: clamp(2.2rem, 5.5vw, 4.8rem); line-height: 1.05; margin: 14px 0; }
+.archive .intro { max-width: 36rem; line-height: 1.6; margin-bottom: 48px; }
+
+/* Category cards: height comes only from image, title and description */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 90%; margin: 0 auto; }
+.card {
+  display: flex; flex-direction: column; min-width: 0; text-align: left;
+  background: #292929; color: inherit; font: inherit;
+  border: 1px solid #D5C3A5; border-radius: 2px; padding: 14px; cursor: pointer;
+  transition: translate .4s ease, box-shadow .4s ease;
+}
+.card:hover { translate: 0 -8px; box-shadow: 0 22px 40px rgba(0,0,0,.6); }
+.card:focus-visible { outline: 2px solid transparent; background: #35322d; }
+.card h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.2; margin: 18px 0 8px; }
+.card > span:last-child { line-height: 1.55; font-size: 1.05rem; }
+
+/* Preview boxes (3:4 in the gallery, square on the cards) */
+.thumb {
+  position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 4; overflow: hidden;
+  background: #222; color: #D5C3A5; font-size: .85rem;
+}
+.card > .thumb { flex: none; aspect-ratio: 1; }
+.thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.card img { background: #222; }
+.card:hover img { filter: brightness(1.08); }
+
+/* Full-screen gallery */
+body.gallery-open { overflow: hidden; }
+.viewer {
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  background: #171717; color: #F5F1E9; border: 0; overflow-y: auto;
+  padding: 24px 5%;
+}
+.viewer[open] { animation: open .3s ease; }
+.viewer.closing { animation: open .25s ease reverse forwards; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px; }
+.bar h2 { margin-right: auto; }
+.viewer button.action {
+  background: none; color: #F5F1E9; font: inherit; cursor: pointer;
+  border: 1px solid #D5C3A5; padding: 10px 18px; border-radius: 2px;
+}
+.viewer button.action:hover { background: #D5C3A5; color: #171717; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 44%), 1fr)); gap: 18px; }
+.grid button { background: #292929; border: 1px solid #D5C3A5; cursor: pointer; padding: 8px; }
+.preview { display: grid; justify-items: center; gap: 16px; }
+.preview[hidden], .grid[hidden], .viewer .action[hidden] { display: none; }
+.stage { display: grid; place-items: center; width: 100%; height: 68vh; animation: open .35s ease; }
+.stage img, .stage video { max-width: 100%; max-height: 68vh; }
+.stage .thumb { width: auto; height: 100%; max-width: 100%; }
+.nav { display: flex; align-items: center; gap: 16px; }
+@keyframes open { from { opacity: 0; transform: scale(.98); } }
+
+/* Play icon on video thumbnails */
+.grid .thumb:has(video)::after {
+  content: "▶"; position: relative; z-index: 1;
+  display: grid; place-items: center; width: 56px; height: 56px;
+  border: 1px solid #D5C3A5; border-radius: 50%;
+  background: rgba(23,23,23,.75); color: #F5F1E9;
+}
+
+@media (max-width: 1024px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; width: 100%; gap: 20px; }
+  .card:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
+}
+
+@media (max-width: 700px) {
+  .archive { padding: 64px 4%; }
+  .cards { grid-template-columns: minmax(0, 420px); justify-content: center; }
+  .card:last-child { grid-column: auto; width: auto; justify-self: stretch; }
+}
