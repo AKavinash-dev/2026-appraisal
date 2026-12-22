@@ -170,18 +170,6 @@ if (window.gsap && window.ScrollTrigger) {
     listen(hero, 'pointermove', (e) => lean(...position(e, hero)));
     listen(hero, 'pointerleave', () => lean(0, 0));
 
-    gsap.utils.toArray('.card').forEach((card) => {
-      const thumb = card.querySelector('.thumb');
-      listen(card, 'pointermove', (e) => {
-        const [x, y] = position(e, card);
-        gsap.to(card, { rotationY: x * 9, rotationX: -y * 7, y: -8, transformPerspective: 900, duration: 0.5, overwrite: 'auto' });
-        gsap.to(thumb, { scale: 1.025, duration: 0.5 });
-      });
-      listen(card, 'pointerleave', () => {
-        gsap.to(card, { rotationX: 0, rotationY: 0, y: 0, duration: 0.7, overwrite: 'auto' });
-        gsap.to(thumb, { scale: 1, duration: 0.7 });
-      });
-    });
     return () => off.forEach((remove) => remove());
   });
 
