@@ -157,9 +157,13 @@ if (window.gsap && window.ScrollTrigger) {
   });
 
   // Pointer effects: desktop with a mouse only
-  mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
     const off = [];
-    const listen = (el, type, fn) => { el.addEventListener(type, fn); off.push(() => el.removeEventListener(type, fn)); };
+    const listen = (el, type, fn) => {
+      const handler = (e) => { if (e.pointerType !== 'touch') fn(e); };   // mouse and trackpad only
+      el.addEventListener(type, handler);
+      off.push(() => el.removeEventListener(type, handler));
+    };
     const position = (e, el) => {
       const r = el.getBoundingClientRect();
       return [(e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5];
